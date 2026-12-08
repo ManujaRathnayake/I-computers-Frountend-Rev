@@ -4,6 +4,10 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import ProductCart from './components/productCart'
+import HomePage from '../pages/homePage'
+import { Route, Routes } from 'react-router-dom'
+import ProductsPage from '../pages/productsPage'
+import AdminPage from '../pages/adminPage'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,7 +15,15 @@ function App() {
   return (
     <>
      <div>
-      <ProductCart name="Macbook pro" price="$1,299.99" description="The ultimate MacBook Pro."/>
+      <Routes>
+
+
+       <Route path="/" element={<HomePage />} /> 
+       <Route path="/products" element={<ProductsPage />} /> 
+       <Route path="/admin" element={<AdminPage />} />
+
+
+       </Routes> 
      </div>
     </>
   )
